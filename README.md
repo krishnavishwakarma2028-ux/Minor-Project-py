@@ -50,4 +50,23 @@ Minor-Project-py/
 .\.venv\Scripts\pytest -v
 ```
 
+## Deploy to Railway
+
+The repository includes a production [Dockerfile](Dockerfile), [.dockerignore](.dockerignore), and [railway.toml](railway.toml) pre-configured with English + Hindi Tesseract OCR, `rapidocr-onnxruntime`, dynamic `$PORT` binding, and `/api/health` zero-downtime checks.
+
+### Option A — Deploy via GitHub (Recommended)
+1. Commit and push this repository to GitHub.
+2. Go to [railway.com](https://railway.com) → **New Project** → **Deploy from GitHub repo** and select your repository.
+3. Railway automatically detects `railway.toml` and `Dockerfile`, builds the container, and verifies `/api/health`.
+4. In your Railway service → **Settings** → **Networking**, click **Generate Domain** to get your public `https://<app>.up.railway.app` URL (HTTPS also enables live mobile/desktop camera access).
+
+### Option B — Deploy via Railway CLI
+```powershell
+npm i -g @railway/cli
+railway login
+railway init
+railway up
+railway domain
+```
+
 > **Note:** Cardwise is an educational computer-vision demonstration, not an identity-verification or card-authenticity service.
